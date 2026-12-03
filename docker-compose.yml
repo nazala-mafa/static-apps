@@ -1,0 +1,75 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: landing-pages-nginx
+    restart: unless-stopped
+    environment:
+      - DOMAIN=${DOMAIN:-lp.localhost}
+    volumes:
+      # Template -> di-render ke /etc/nginx/conf.d/landing.conf (envsubst bawaan image nginx)
+      - ./nginx/conf.d/common.inc:/etc/nginx/conf.d/common.inc:ro
+      - ./nginx/conf.d/vite-assets.inc:/etc/nginx/conf.d/vite-assets.inc:ro
+      - ./nginx/conf.d/next-assets.inc:/etc/nginx/conf.d/next-assets.inc:ro
+      - ./nginx/conf.d/landing.conf.template:/etc/nginx/templates/landing.conf.template:ro
+      # Hasil build tiap landing page (lihat html/list-of-contents.md)
+      - ./html/lp-kopi-test:/usr/share/nginx/html/lp-kopi-test:ro
+      - ./html/tutorial-pos-bengkel/player:/usr/share/nginx/html/tutorial-pos-bengkel:ro
+      - ./html/tutorial-pos-bengkel/render:/usr/share/nginx/render/tutorial-pos-bengkel:ro
+      - ./html/gim-sihir/dist:/usr/share/nginx/html/gim-sihir:ro
+      - ./html/sistemaku/dist:/usr/share/nginx/html/sistemaku:ro
+      - ./html/fxvera/dist:/usr/share/nginx/html/fxvera:ro
+      - ./html/lp-creative-agency/out:/usr/share/nginx/html/lp-creative-agency:ro
+    networks:
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-traefik}
+
+      # 1. lp-kopi-test
+      - traefik.http.routers.landing1.rule=Host(`1.${DOMAIN:-lp.localhost}`)
+      - traefik.http.routers.landing1.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.landing1.tls=true
+      - traefik.http.routers.landing1.tls.certresolver=${CERT_RESOLVER:-}
+      - traefik.http.routers.landing1.service=landing-nginx
+
+      # 2. tutorial-pos-bengkel
+      - traefik.http.routers.landing2.rule=Host(`2.${DOMAIN:-lp.localhost}`)
+      - traefik.http.routers.landing2.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.landing2.tls=true
+      - traefik.http.routers.landing2.tls.certresolver=${CERT_RESOLVER:-}
+      - traefik.http.routers.landing2.service=landing-nginx
+
+      # 3. gim-sihir
+      - traefik.http.routers.landing3.rule=Host(`3.${DOMAIN:-lp.localhost}`)
+      - traefik.http.routers.landing3.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.landing3.tls=true
+      - traefik.http.routers.landing3.tls.certresolver=${CERT_RESOLVER:-}
+      - traefik.http.routers.landing3.service=landing-nginx
+
+      # 4. sistemaku
+      - traefik.http.routers.landing4.rule=Host(`4.${DOMAIN:-lp.localhost}`)
+      - traefik.http.routers.landing4.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.landing4.tls=true
+      - traefik.http.routers.landing4.tls.certresolver=${CERT_RESOLVER:-}
+      - traefik.http.routers.landing4.service=landing-nginx
+
+      # 5. fxvera
+      - traefik.http.routers.landing5.rule=Host(`5.${DOMAIN:-lp.localhost}`)
+      - traefik.http.routers.landing5.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.landing5.tls=true
+      - traefik.http.routers.landing5.tls.certresolver=${CERT_RESOLVER:-}
+      - traefik.http.routers.landing5.service=landing-nginx
+
+      # 6. lp-creative-agency
+      - traefik.http.routers.landing6.rule=Host(`6.${DOMAIN:-lp.localhost}`)
+      - traefik.http.routers.landing6.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.landing6.tls=true
+      - traefik.http.routers.landing6.tls.certresolver=${CERT_RESOLVER:-}
+      - traefik.http.routers.landing6.service=landing-nginx
+
+      - traefik.http.services.landing-nginx.loadbalancer.server.port=80
+
+networks:
+  traefik:
+    name: ${TRAEFIK_NETWORK:-traefik}
+    external: true

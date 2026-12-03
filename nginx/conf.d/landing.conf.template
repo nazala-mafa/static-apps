@@ -1,0 +1,81 @@
+# Default: host tidak dikenal -> tolak
+server {
+    listen 80 default_server;
+    server_name _;
+    return 444;
+}
+
+# ---------- 1. lp-kopi-test (HTML statis, root repo) ----------
+server {
+    listen 80;
+    server_name 1.${DOMAIN};
+
+    root  /usr/share/nginx/html/lp-kopi-test;
+    index index.html;
+
+    include /etc/nginx/conf.d/common.inc;
+}
+
+# ---------- 2. tutorial-pos-bengkel (player/) ----------
+server {
+    listen 80;
+    server_name 2.${DOMAIN};
+
+    root  /usr/share/nginx/html/tutorial-pos-bengkel;
+    index index.html;
+
+    # Fallback video yang dirujuk player via ../render/
+    location /render/ {
+        alias /usr/share/nginx/render/tutorial-pos-bengkel/;
+    }
+
+    include /etc/nginx/conf.d/common.inc;
+}
+
+# ---------- 3. gim-sihir (Vite dist/) ----------
+server {
+    listen 80;
+    server_name 3.${DOMAIN};
+
+    root  /usr/share/nginx/html/gim-sihir;
+    index index.html;
+
+    include /etc/nginx/conf.d/vite-assets.inc;
+    include /etc/nginx/conf.d/common.inc;
+}
+
+# ---------- 4. sistemaku (Vite dist/) ----------
+server {
+    listen 80;
+    server_name 4.${DOMAIN};
+
+    root  /usr/share/nginx/html/sistemaku;
+    index index.html;
+
+    include /etc/nginx/conf.d/vite-assets.inc;
+    include /etc/nginx/conf.d/common.inc;
+}
+
+# ---------- 5. fxvera (Vite dist/) ----------
+server {
+    listen 80;
+    server_name 5.${DOMAIN};
+
+    root  /usr/share/nginx/html/fxvera;
+    index index.html;
+
+    include /etc/nginx/conf.d/vite-assets.inc;
+    include /etc/nginx/conf.d/common.inc;
+}
+
+# ---------- 6. lp-creative-agency (Next.js static export out/) ----------
+server {
+    listen 80;
+    server_name 6.${DOMAIN};
+
+    root  /usr/share/nginx/html/lp-creative-agency;
+    index index.html;
+
+    include /etc/nginx/conf.d/next-assets.inc;
+    include /etc/nginx/conf.d/common.inc;
+}
