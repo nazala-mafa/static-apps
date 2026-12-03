@@ -1,0 +1,18 @@
+[submodule "html/lp-kopi-test"]
+	path = html/lp-kopi-test
+	url = https://github.com/nazala-mafa/lp-kopi-test
+[submodule "html/tutorial-pos-bengkel"]
+	path = html/tutorial-pos-bengkel
+	url = https://github.com/nazala-mafa/tutorial-pos-bengkel
+[submodule "html/sistemaku"]
+	path = html/sistemaku
+	url = https://github.com/nazala-mafa/lp-3d-sistemaku
+[submodule "html/fxvera"]
+	path = html/fxvera
+	url = https://github.com/nazala-mafa/lp-3d-fxvera
+[submodule "html/lp-creative-agency"]
+	path = html/lp-creative-agency
+	url = https://github.com/nazala-mafa/lp-creative-agency
+[submodule "html/gim-sihir"]
+	path = html/gim-sihir
+	url = https://github.com/nazala-mafa/new-sihir
